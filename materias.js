@@ -73,7 +73,7 @@ ESTUDO.portugues = { nome: 'Português', topicos: [
   ['-SÃO, -SSÃO e -ÇÃO', 'Verbos em -ENDER e -ERTER dão -SÃO. Verbos em -CEDER, -GREDIR e -MITIR dão -SSÃO. De -TER, costuma sair -TENÇÃO.', 'pretender → pretensão · conceder → concessão · deter → detenção', '“Exceção” é com Ç, embora “excesso” seja com SS.']
 ], treinos: [{ pergunta: 'Complete: “{}”', grupos: {
   'por que': ['___ você não veio?', 'Quero saber ___ ele faltou.'],
-  'por quê': ['Você não veio ___?', 'Ela chorou, mas não disse ___.'],
+  'por quê': ['Ela saiu cedo ___?', 'Ela chorou, mas não disse ___.'],
   'porque': ['Não fui ___ choveu.', 'Estude, ___ a prova está perto.'],
   'porquê': ['Não sei o ___ da briga.', 'Explique o ___ da sua decisão.']
 } }], pares: [
