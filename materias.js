@@ -425,27 +425,9 @@ ESTUDO.adm = { nome: 'Administração e Leis', topicos: [
   ['O controle externo é exercido pelo:', 'Poder Legislativo, com auxílio do Tribunal de Contas', ['Poder Judiciário', 'próprio órgão controlado', 'Ministério Público'], 'O controle feito dentro do próprio Poder é o interno.'],
   ['Se a vítima teve culpa exclusiva pelo dano, o Estado:', 'não responde', ['responde integralmente', 'responde pela metade', 'só responde se houver dolo'], 'Se a culpa for concorrente, a indenização diminui.']
 ] },
-{ id: 'cf5', nome: 'CF: direitos e garantias', regras: [
-  ['Fundamentos: SO-CI-DI-VA-PLU', 'Soberania, Cidadania, Dignidade da pessoa humana, Valores sociais do trabalho e da livre iniciativa, Pluralismo político.', null, 'Objetivos (art. 3º) começam com verbo: construir, garantir, erradicar, promover.'],
-  ['Pensamento', 'É livre a manifestação do pensamento, vedado o anonimato.', null, null],
-  ['Casa inviolável', 'Sem consentimento, entra-se em flagrante, desastre ou socorro, a qualquer hora; por ordem judicial, só de dia.', null, 'A ordem judicial não autoriza, em regra, entrar à noite.'],
-  ['Reunião', 'Pacífica, sem armas, em local aberto, sem autorização. Exige só aviso prévio.', null, 'Aviso não é pedido de autorização.'],
-  ['Remédios constitucionais', 'Habeas corpus: locomoção. Habeas data: informação sobre a própria pessoa. Mandado de segurança: direito líquido e certo. Mandado de injunção: falta de norma. Ação popular: proposta por cidadão.', null, 'Habeas corpus e habeas data são gratuitos.'],
-  ['Nacionalidade e voto', 'Voto obrigatório: maiores de 18 anos. Facultativo: analfabetos, maiores de 70 e jovens de 16 e 17.', null, 'O analfabeto pode votar, mas não pode ser eleito.']
-], treinos: [{ pergunta: 'Qual remédio usar? “{}”', grupos: {
-  'Habeas corpus': ['Pessoa presa ilegalmente.', 'Ameaça à liberdade de ir e vir.'],
-  'Habeas data': ['Corrigir dados pessoais em banco público, após recusa.'],
-  'Mandado de segurança': ['Direito líquido e certo violado por autoridade.'],
-  'Mandado de injunção': ['Falta de norma impede o exercício de um direito.'],
-  'Ação popular': ['Cidadão quer anular ato lesivo ao patrimônio público.']
-} }], questoes: [
-  ['Qual é FUNDAMENTO da República?', 'dignidade da pessoa humana', ['erradicar a pobreza', 'garantir o desenvolvimento nacional', 'promover o bem de todos'], 'As outras são objetivos fundamentais (começam com verbo).'],
-  ['A reunião pacífica em praça pública exige:', 'aviso prévio à autoridade', ['autorização prévia', 'alvará judicial', 'pagamento de taxa'], 'A CF dispensa autorização.'],
-  ['O analfabeto:', 'pode votar, mas é inelegível', ['não pode votar', 'é obrigado a votar', 'pode votar e ser eleito'], 'O voto é facultativo, e ele não pode ser eleito.']
-] },
 { id: 'cf37', nome: 'CF e Lei 8.112: servidores', regras: [
   ['Concurso', 'Validade de até 2 anos, prorrogável uma vez por igual período.', null, 'Cargo em comissão é de livre nomeação e exoneração.'],
-  ['Acumulação', 'Regra: proibida. Exceções, com horários compatíveis: dois de professor; um de professor e um técnico ou científico; dois da área da saúde com profissão regulamentada.', null, null],
+  ['Acumulação', 'Regra: proibida. Exceções, com horários compatíveis: dois de professor; um de professor com outro de qualquer natureza; dois da área da saúde com profissão regulamentada.', null, 'Mudou com a Emenda 138/2025: antes, o outro cargo do professor tinha de ser técnico ou científico.'],
   ['Estabilidade', '3 anos de efetivo exercício e avaliação especial de desempenho.', null, 'Só para cargo efetivo.'],
   ['Prazos da Lei 8.112', 'Posse em 30 dias da nomeação publicada. Exercício em 15 dias da posse.', null, 'Não tomou posse: nomeação sem efeito. Não entrou em exercício: exonerado.'],
   ['Exoneração e demissão', 'Demissão é punição. Exoneração não é.', null, null],
@@ -685,5 +667,136 @@ ESTUDO.ti = { nome: 'TI', topicos: [
   ['Qual norma permite certificar o sistema de gestão da organização?', 'ISO/IEC 27001', ['ISO/IEC 27002', 'ISO/IEC 27005', 'NBR 15999'], 'A 27002 é guia de controles.'],
   ['Contratar seguro contra incidentes é exemplo de:', 'compartilhar o risco', ['evitar o risco', 'eliminar o risco', 'aceitar o risco'], 'Parte do impacto financeiro passa a terceiro.'],
   ['O backup que copia tudo o que mudou desde o último completo é o:', 'diferencial', ['incremental', 'espelho', 'completo'], 'O incremental considera o último backup de qualquer tipo.']
+] }
+] };
+
+// Conferido no texto do Planalto em dezembro de 2026 (até a Emenda 143).
+ESTUDO.constitucional = { nome: 'Direito Constitucional', topicos: [
+{ id: 'cf5', nome: 'Fundamentos, direitos e garantias (arts. 1º a 5º)', regras: [
+  ['Fundamentos: SO-CI-DI-VA-PLU', 'Soberania, Cidadania, Dignidade da pessoa humana, Valores sociais do trabalho e da livre iniciativa, Pluralismo político.', null, 'Objetivos (art. 3º) começam com verbo: construir, garantir, erradicar, promover.'],
+  ['Pensamento', 'É livre a manifestação do pensamento, vedado o anonimato.', null, null],
+  ['Casa inviolável', 'Sem consentimento, entra-se em flagrante, desastre ou socorro, a qualquer hora; por ordem judicial, só de dia.', null, 'A ordem judicial não autoriza, em regra, entrar à noite.'],
+  ['Reunião', 'Pacífica, sem armas, em local aberto, sem autorização. Exige só aviso prévio.', null, 'Aviso não é pedido de autorização.'],
+  ['Remédios constitucionais', 'Habeas corpus: locomoção. Habeas data: informação sobre a própria pessoa. Mandado de segurança: direito líquido e certo. Mandado de injunção: falta de norma. Ação popular: proposta por cidadão.', null, 'Habeas corpus e habeas data são gratuitos.'],
+  ['Nacionalidade e voto', 'Voto obrigatório: maiores de 18 anos. Facultativo: analfabetos, maiores de 70 e jovens de 16 e 17.', null, 'O analfabeto pode votar, mas não pode ser eleito.']
+], treinos: [{ pergunta: 'Qual remédio usar? “{}”', grupos: {
+  'Habeas corpus': ['Pessoa presa ilegalmente.', 'Ameaça à liberdade de ir e vir.'],
+  'Habeas data': ['Corrigir dados pessoais em banco público, após recusa.'],
+  'Mandado de segurança': ['Direito líquido e certo violado por autoridade.'],
+  'Mandado de injunção': ['Falta de norma impede o exercício de um direito.'],
+  'Ação popular': ['Cidadão quer anular ato lesivo ao patrimônio público.']
+} }], questoes: [
+  ['Qual é FUNDAMENTO da República?', 'dignidade da pessoa humana', ['erradicar a pobreza', 'garantir o desenvolvimento nacional', 'promover o bem de todos'], 'As outras são objetivos fundamentais (começam com verbo).'],
+  ['A reunião pacífica em praça pública exige:', 'aviso prévio à autoridade', ['autorização prévia', 'alvará judicial', 'pagamento de taxa'], 'A CF dispensa autorização.'],
+  ['O analfabeto:', 'pode votar, mas é inelegível', ['não pode votar', 'é obrigado a votar', 'pode votar e ser eleito'], 'O voto é facultativo, e ele não pode ser eleito.']
+] },
+{ id: 'normas', nome: 'Tipos de normas e formas do Estado', regras: [
+  ['As quatro formas', 'Forma de governo: república. Forma de Estado: federação. Sistema: presidencialista. Regime: democrático.', null, 'A banca troca os nomes: federação NÃO é forma de governo.'],
+  ['Objetivos (art. 3º)', 'Construir sociedade livre, justa e solidária; garantir o desenvolvimento; erradicar a pobreza; promover o bem de todos.', 'CON-GA-ERRA-PRO', 'Todos começam com verbo. Fundamentos, não.'],
+  ['Relações internacionais (art. 4º)', 'Independência nacional, direitos humanos, não intervenção, igualdade entre os Estados, defesa da paz, repúdio ao terrorismo e ao racismo, asilo político, entre outros.', null, null],
+  ['Eficácia das normas', 'Plena: já vale toda. Contida: já vale, mas a lei pode restringir. Limitada: depende de lei.', 'Contida: livre exercício de profissão, atendidas as qualificações da lei.', 'Os direitos fundamentais têm aplicação imediata (art. 5º, § 1º).']
+], treinos: [{ pergunta: 'Fundamento, objetivo ou princípio internacional? “{}”', grupos: {
+  'Fundamento (art. 1º)': ['soberania', 'cidadania', 'dignidade da pessoa humana', 'pluralismo político'],
+  'Objetivo (art. 3º)': ['erradicar a pobreza', 'garantir o desenvolvimento nacional', 'construir uma sociedade livre, justa e solidária'],
+  'Princípio internacional (art. 4º)': ['não intervenção', 'concessão de asilo político', 'defesa da paz', 'igualdade entre os Estados']
+} }], questoes: [
+  ['A federação é a forma de:', 'Estado', ['governo', 'regime político', 'sistema de governo'], 'Forma de governo é a república.'],
+  ['Norma que já produz efeitos, mas pode ser restringida por lei, tem eficácia:', 'contida', ['limitada', 'plena', 'programática'], 'A limitada é que depende de lei para produzir todos os efeitos.']
+] },
+{ id: 'sociais', nome: 'Direitos sociais (arts. 6º a 11)', regras: [
+  ['Quais são', 'Educação, saúde, alimentação, trabalho, moradia, transporte, lazer, segurança, previdência social, proteção à maternidade e à infância e assistência aos desamparados.', null, 'Alimentação e transporte entraram por emenda.'],
+  ['Jornada: mudou em 2026', 'Até 8 horas por dia e 40 por semana (Emenda 141/2026).', null, 'A redução é gradual: 42 horas a partir de 2 meses da publicação e 40 horas um ano depois. Material antigo traz 44 horas.'],
+  ['Repouso: mudou em 2026', 'Repouso semanal remunerado de 2 dias, um deles preferencialmente aos domingos.', null, 'Preferencialmente não é obrigatoriamente.'],
+  ['Outros direitos', 'Férias com pelo menos 1/3 a mais; hora extra com pelo menos 50% a mais; licença à gestante de 120 dias.', null, null],
+  ['Sindicato', 'Ninguém é obrigado a se filiar. Só pode haver um sindicato da categoria por base territorial, que não pode ser menor que um Município.', null, 'Criar sindicato não depende de autorização do Estado, só de registro.']
+], questoes: [
+  ['Pelo texto atual da CF, a duração semanal do trabalho normal é de até:', '40 horas', ['44 horas', '36 horas', '48 horas'], 'A Emenda 141/2026 reduziu de 44 para 40, com transição.'],
+  ['As férias devem ser pagas com, no mínimo:', '1/3 a mais que o salário', ['1/2 a mais que o salário', '1/4 a mais que o salário', 'o mesmo valor do salário'], 'É o terço constitucional.'],
+  ['Duração da licença à gestante prevista na CF:', '120 dias', ['90 dias', '180 dias', '150 dias'], 'Outras normas podem ampliar, mas a CF garante 120.'],
+  ['Qual é direito social do art. 6º?', 'moradia', ['propriedade', 'liberdade de crença', 'direito de reunião'], 'Os outros são direitos individuais do art. 5º.'],
+  ['A hora extra deve ser paga com acréscimo mínimo de:', '50%', ['20%', '30%', '100%'], 'É o mínimo da CF; acordo pode prever mais.']
+] },
+{ id: 'politicos', nome: 'Nacionalidade e direitos políticos (arts. 12 a 17)', regras: [
+  ['Nato', 'Em regra, quem nasce no Brasil, mesmo com pais estrangeiros, desde que eles não estejam a serviço do país deles.', null, 'Também pode ser nato quem nasce fora, filho de brasileiro, nas condições da CF.'],
+  ['Naturalizado', 'De país de língua portuguesa: 1 ano ininterrupto e idoneidade moral. Outros: mais de 15 anos ininterruptos, sem condenação penal, e pedido.', null, null],
+  ['Perda da nacionalidade', 'Por fraude na naturalização ou atentado contra a ordem constitucional, e por pedido expresso.', null, 'Desde a Emenda 131/2023, adquirir outra nacionalidade não faz perder a brasileira.'],
+  ['Voto', 'Obrigatório para maiores de 18. Facultativo para analfabetos, maiores de 70 e jovens de 16 e 17.', null, null],
+  ['Idades mínimas', '35: Presidente, Vice e Senador. 30: Governador e Vice. 21: Deputado, Prefeito, Vice e juiz de paz. 18: Vereador.', 'telefone 3530-2118', null],
+  ['Perda ou suspensão dos direitos políticos', 'Cancelamento da naturalização, incapacidade civil absoluta, condenação criminal definitiva, recusa de obrigação a todos imposta e improbidade.', null, 'A CASSAÇÃO é proibida. A Emenda 142/2026 incluiu a prisão provisória, durante o recolhimento.'],
+  ['Partidos', 'É livre a criação. Têm caráter nacional e não podem receber dinheiro de governo ou entidade estrangeira.', null, 'Registram o estatuto no TSE depois de adquirir personalidade jurídica.']
+], treinos: [{ pergunta: 'Qual é a idade mínima para {}?', grupos: {
+  '35 anos': ['Presidente da República', 'Senador'], '30 anos': ['Governador'],
+  '21 anos': ['Deputado Federal', 'Prefeito'], '18 anos': ['Vereador']
+} }, { pergunta: 'O cargo de {} é:', grupos: {
+  'privativo de brasileiro nato': ['Presidente da República', 'Ministro do STF', 'Presidente da Câmara dos Deputados', 'diplomata de carreira', 'Ministro da Defesa'],
+  'aberto também a naturalizado': ['Ministro do STJ', 'Senador (sem presidir o Senado)', 'Governador', 'Ministro da Educação']
+} }], questoes: [
+  ['O voto é facultativo para:', 'maiores de 70 anos', ['maiores de 60 anos', 'maiores de 65 anos', 'quem tem 18 anos'], 'Também para analfabetos e jovens de 16 e 17.'],
+  ['O que a CF proíbe, em relação aos direitos políticos?', 'a cassação', ['a perda', 'a suspensão', 'a inelegibilidade'], 'Perda e suspensão existem nos casos previstos.']
+] },
+{ id: 'estado', nome: 'Organização do Estado (arts. 18 a 36)', regras: [
+  ['Entes', 'União, Estados, DF e Municípios, todos autônomos.', null, 'Território não é ente autônomo: integra a União.'],
+  ['Art. 21 e art. 22', 'Art. 21, exclusiva: FAZER, indelegável. Art. 22, privativa: LEGISLAR, delegável aos Estados por lei complementar.', 'emitir moeda (21) · direito penal, civil e do trabalho (22)', null],
+  ['Art. 23 e art. 24', 'Art. 23, comum: FAZER, todos os entes. Art. 24, concorrente: LEGISLAR, União, Estados e DF.', 'cuidar da saúde (23) · direito tributário e financeiro (24)', 'Concorrente: a União fica nas normas gerais. Sem elas, o Estado legisla plenamente.'],
+  ['Estados e Municípios', 'Estados ficam com o que a CF não proíbe (competência residual). Municípios tratam de assunto de interesse local.', null, 'O DF acumula competências de Estado e de Município.'],
+  ['Vedações (art. 19)', 'Não podem adotar religião oficial, recusar fé a documentos públicos nem criar distinções entre brasileiros.', null, 'É permitida a colaboração com igrejas por interesse público, na forma da lei.']
+], treinos: [{ pergunta: 'Que competência é? “{}”', grupos: {
+  'Exclusiva da União (art. 21)': ['emitir moeda', 'declarar a guerra e celebrar a paz', 'manter o serviço postal'],
+  'Privativa da União (art. 22)': ['legislar sobre direito penal', 'legislar sobre direito do trabalho', 'legislar sobre trânsito e transporte'],
+  'Comum a todos os entes (art. 23)': ['cuidar da saúde e da assistência pública', 'proteger o meio ambiente', 'combater as causas da pobreza'],
+  'Concorrente (art. 24)': ['legislar sobre direito tributário', 'legislar sobre orçamento']
+} }], questoes: [
+  ['Se não houver lei federal de normas gerais, na competência concorrente o Estado:', 'legisla plenamente', ['fica impedido de legislar', 'precisa de autorização do STF', 'só pode editar decreto'], 'Se depois vier lei federal, ela suspende a estadual no que for contrária.'],
+  ['Legislar sobre assunto de interesse local cabe:', 'ao Município', ['ao Estado', 'à União', 'ao Território'], 'Art. 30 da CF.']
+] },
+{ id: 'legislativo', nome: 'Poder Legislativo e leis (arts. 44 a 75)', regras: [
+  ['Congresso', 'Câmara (representa o povo, sistema proporcional) e Senado (representa Estados e DF, sistema majoritário).', null, 'Deputado: 4 anos. Senador: 8 anos, com 3 por Estado e pelo DF.'],
+  ['Ordinária e complementar', 'Ordinária: maioria simples. Complementar: maioria absoluta e só nos casos que a CF indica.', null, 'Não há hierarquia entre elas: muda a matéria e o quórum.'],
+  ['Emenda', '2 turnos em cada Casa, 3/5 dos votos. Sem sanção presidencial.', null, 'Não se emenda a CF durante intervenção federal, estado de defesa ou estado de sítio.'],
+  ['Quem propõe emenda', '1/3 da Câmara ou do Senado, o Presidente ou mais da metade das Assembleias Legislativas.', null, 'Não há iniciativa popular expressa na CF para emenda.'],
+  ['Medida provisória', '60 dias, prorrogáveis uma vez por mais 60.', null, 'Trata-se de relevância E urgência, as duas juntas.'],
+  ['Veto', '15 dias úteis para vetar. O Congresso aprecia em 30 dias, em sessão conjunta, e derruba por maioria absoluta.', null, 'O silêncio do Presidente é sanção.'],
+  ['CPI', '1/3 dos membros, fato determinado e prazo certo.', null, 'Não pode determinar interceptação telefônica nem, em regra, prisão, salvo em flagrante.']
+], treinos: [{ pergunta: 'Qual é o quórum para: {}?', grupos: {
+  '3/5 dos membros, em dois turnos': ['aprovar emenda constitucional'],
+  'maioria absoluta': ['aprovar lei complementar', 'derrubar veto presidencial'],
+  'maioria simples': ['aprovar lei ordinária'],
+  '1/3 dos membros': ['criar CPI'],
+  '2/3 dos membros': ['a Câmara autorizar processo contra o Presidente', 'o STF aprovar súmula vinculante']
+} }], questoes: [
+  ['O mandato do Senador dura:', '8 anos', ['4 anos', '6 anos', '5 anos'], 'Duas legislaturas de quatro anos.'],
+  ['Qual NÃO é cláusula pétrea expressa?', 'voto obrigatório', ['voto secreto', 'separação dos Poderes', 'forma federativa de Estado'], 'O voto protegido é direto, secreto, universal e periódico.'],
+  ['Prazo do Presidente para sancionar ou vetar:', '15 dias úteis', ['15 dias corridos', '30 dias', '10 dias úteis'], 'Se não se manifestar, há sanção tácita.']
+] },
+{ id: 'executivo', nome: 'Poder Executivo (arts. 76 a 91)', regras: [
+  ['Presidente', 'É chefe de Estado e chefe de governo. Mandato de 4 anos, com uma reeleição seguida.', null, 'O próximo mandato começa em 5 de janeiro (Emenda 111/2021).'],
+  ['Substituição', 'Vice, Presidente da Câmara, Presidente do Senado e Presidente do STF, nessa ordem.', null, 'Só o Vice SUCEDE de forma definitiva; os outros exercem temporariamente.'],
+  ['Vagos os dois cargos', 'Nos dois primeiros anos: eleição direta em 90 dias. Nos dois últimos: eleição pelo Congresso em 30 dias.', null, 'Os eleitos só completam o mandato.'],
+  ['Julgamento', 'Câmara autoriza por 2/3. Crime comum: STF. Crime de responsabilidade: Senado.', null, null],
+  ['Decretos', 'O regulamentar detalha a lei. O autônomo organiza a Administração sem aumentar despesa nem criar ou extinguir órgão, e extingue cargo VAGO.', null, null]
+], questoes: [
+  ['Quem julga o Presidente por crime de responsabilidade?', 'Senado Federal', ['STF', 'Câmara dos Deputados', 'STJ'], 'A Câmara autoriza; o Senado julga.'],
+  ['Quem julga o Presidente por crime comum ligado ao mandato?', 'STF', ['Senado Federal', 'STJ', 'Congresso Nacional'], 'Também depende de autorização de 2/3 da Câmara.'],
+  ['Depois do Vice, quem é o primeiro na linha de substituição?', 'Presidente da Câmara', ['Presidente do Senado', 'Presidente do STF', 'Ministro da Justiça'], 'A ordem é Câmara, Senado e STF.'],
+  ['Por decreto autônomo, o Presidente pode:', 'extinguir cargo público vago', ['criar ministério', 'criar cargo público', 'aumentar despesa'], 'Se o cargo estiver ocupado, é preciso lei.'],
+  ['Vagos os dois cargos no terceiro ano do mandato, a eleição será:', 'pelo Congresso, em 30 dias', ['direta, em 90 dias', 'pelo STF, em 30 dias', 'direta, em 30 dias'], 'Nos dois últimos anos, a eleição é indireta.']
+] },
+{ id: 'judiciario', nome: 'Judiciário e funções essenciais (arts. 92 a 135)', regras: [
+  ['STF e STJ', 'STF: guarda a Constituição, 11 ministros. STJ: uniformiza a lei federal, no mínimo 33.', null, 'Recurso extraordinário vai ao STF; recurso especial, ao STJ.'],
+  ['CNJ', 'Controla a atuação administrativa e financeira do Judiciário e os deveres dos juízes.', null, 'É órgão do Judiciário, mas não julga processos comuns nem controla o STF.'],
+  ['Garantias do juiz', 'Vitaliciedade, inamovibilidade e irredutibilidade de subsídio.', null, 'Pode haver remoção por interesse público, com decisão por maioria absoluta do tribunal ou do CNJ.'],
+  ['Ministério Público', 'Defende a ordem jurídica, o regime democrático e os interesses sociais e individuais indisponíveis.', null, 'Não representa judicialmente o governo.'],
+  ['Advocacia Pública e Defensoria', 'A AGU representa a União. A Defensoria atende os necessitados.', null, null]
+], treinos: [{ pergunta: 'A quem cabe: {}?', grupos: {
+  'STF': ['guardar a Constituição', 'julgar recurso extraordinário'],
+  'STJ': ['julgar recurso especial sobre lei federal'],
+  'CNJ': ['controlar a atuação administrativa do Judiciário'],
+  'Ministério Público': ['promover a ação penal pública'],
+  'Defensoria Pública': ['defender de graça quem não pode pagar'],
+  'AGU': ['representar a União em juízo']
+} }], questoes: [
+  ['Quantos ministros tem o STF?', '11', ['9', '33', '15'], 'O STJ tem no mínimo 33.'],
+  ['No primeiro grau, o juiz se torna vitalício após:', '2 anos de exercício', ['3 anos de exercício', '1 ano de exercício', '5 anos de exercício'], 'Três anos é o prazo da estabilidade do servidor.'],
+  ['O Ministério Público integra:', 'nenhum dos três Poderes', ['o Poder Judiciário', 'o Poder Executivo', 'o Poder Legislativo'], 'É instituição permanente e autônoma, função essencial à Justiça.']
 ] }
 ] };

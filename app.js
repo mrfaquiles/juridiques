@@ -6,13 +6,23 @@ const PROVA = new Date(2027, 2, 21); // 21/03/2027 (mês começa em 0)
 const NIVEL_MAX = 4;
 const INTERVALOS = [0, 3, 7, 15, 15]; // dias por nível; no 4 a palavra está dominada
 const CATEGORIAS = ['Verbos de comando', 'Pares opostos e pegadinhas', 'Prazo e exceção', 'Conectivos e formais',
-  'Administração Pública', 'Tecnologia da Informação'];
+  'Administração Pública', 'Tecnologia da Informação', 'Português', 'Direito Constitucional'];
 // Matérias de conteúdo: no quiz, as alternativas saem da própria matéria.
 const MATERIAS = CATEGORIAS.slice(4);
-// Ordem de entrada das palavras novas: TI aparece mais porque vale mais pontos no edital.
-const RODIZIO = [5, 0, 4, 5, 3, 1, 5, 4, 2].map(i => CATEGORIAS[i]);
+// Contextos de estudo: cartões, palavra rápida, quiz e lista seguem o que estiver escolhido no Início.
+const JURIDIQUES = CATEGORIAS.slice(0, 4);
+const FOCOS = {
+  juridiques: { nome: 'Juridiquês', categorias: JURIDIQUES },
+  portugues: { nome: 'Português', categorias: ['Português'], temRegras: true },
+  constitucional: { nome: 'Constitucional', categorias: ['Direito Constitucional'], temRegras: true },
+  adm: { nome: 'Adm', categorias: ['Administração Pública'], temRegras: true },
+  ti: { nome: 'TI', categorias: ['Tecnologia da Informação'], temRegras: true },
+  tudo: { nome: 'Tudo misturado', categorias: CATEGORIAS }
+};
+// Ordem de entrada das palavras novas em "Tudo misturado": metade juridiquês, metade matérias.
+const RODIZIO = [0, 6, 1, 7, 2, 4, 3, 5].map(i => CATEGORIAS[i]);
 const ORIGENS = ['CF/88', 'Decreto 1.171', 'Lei 8.429', 'Lei 14.133', 'Lei 9.784', 'LC 101', 'Lei 12.527',
-  'Decreto 7.724', 'LGPD', 'Lei 14.540', 'Lei 12.288', 'Marco Civil', 'Lei 8.112', 'Adm. Pública', 'Orçamento', 'Legislação geral', 'Português', 'Enunciados', 'TI/ISO', 'TI: Hardware', 'TI: Programação', 'TI: Web',
+  'Decreto 7.724', 'LGPD', 'Lei 14.540', 'Lei 12.288', 'Marco Civil', 'Lei 8.112', 'Adm. Pública', 'Orçamento', 'Legislação geral', 'Português', 'Gramática', 'Enunciados', 'TI/ISO', 'TI: Hardware', 'TI: Programação', 'TI: Web',
   'TI: Projeto', 'TI: Banco de dados', 'TI: Linux/SO', 'TI: Redes', 'TI: Segurança', 'Gran'];
 // Sugestões ao cadastrar; entram no filtro quando houver palavra com a origem.
 const BANCAS = ['Cebraspe', 'FGV', 'FCC', 'Vunesp', 'Cesgranrio', 'IBFC', 'Quadrix', 'Instituto AOCP', 'IDECAN', 'Instituto ACCESS'];
@@ -86,9 +96,11 @@ function perguntar(texto, opcoes) {
 }
 
 /* ---------- Dados e persistência ---------- */
-let estado = { palavras: [], excluidas: [], config: { meta: 5, tema: 'escuro' }, dia: null };
+let estado = { palavras: [], excluidas: [], config: { meta: 5, tema: 'escuro', foco: 'juridiques' }, dia: null };
 let base = []; // palavras originais de palavras.json
 
+const foco = () => FOCOS[estado.config.foco];
+const noFoco = p => foco().categorias.includes(p.categoria);
 const achar = id => estado.palavras.find(p => p.id === id);
 
 /** Garante os campos e tipos de uma palavra vinda de arquivo; devolve null se for inválida. */
@@ -139,6 +151,7 @@ function carregarSalvo() {
     estado.palavras = lerLista(s.palavras);
     estado.excluidas = Array.isArray(s.excluidas) ? s.excluidas : [];
     estado.config = { ...estado.config, ...s.config };
+    if (!Object.hasOwn(FOCOS, estado.config.foco)) estado.config.foco = 'juridiques';
     estado.dia = s.dia || null;
   } catch {
     // Dados ilegíveis: guarda uma cópia antes de recomeçar, em vez de apagar.
@@ -176,40 +189,45 @@ function mesclarBase() {
 }
 
 /* ---------- Estudo do dia e repetição espaçada ---------- */
+/** Quantas palavras da lista (vistas ou novas de hoje) são do contexto escolhido. A meta vale para cada contexto. */
+const doFoco = ids => ids.filter(id => { const p = achar(id); return p && noFoco(p); }).length;
+
 function diaAtual() {
   const hoje = inicioDoDia();
-  if (estado.dia?.data !== hoje) estado.dia = { data: hoje, vistas: [], novas: 0 };
+  if (estado.dia?.data !== hoje) estado.dia = { data: hoje, vistas: [], novas: [] };
+  if (!Array.isArray(estado.dia.novas)) estado.dia.novas = []; // formato antigo guardava só o total
   return estado.dia;
 }
 
 /** Palavras novas na ordem de estudo: primeiro as que você cadastrou, depois um rodízio entre as matérias. */
 function novasEmOrdem() {
   const originais = new Set(base.map(p => p.id));
-  const novas = estado.palavras.filter(p => p.status === 'novo');
+  const doContexto = estado.palavras.filter(noFoco);
+  const novas = doContexto.filter(p => p.status === 'novo');
   const suas = base.length ? novas.filter(p => !originais.has(p.id)) : [];
   const filas = Object.fromEntries(CATEGORIAS.map(c => [c, novas.filter(p => p.categoria === c && !suas.includes(p))]));
   const ordem = [...suas];
   const total = novas.length;
   // Continua o rodízio de onde parou, conforme quantas palavras já saíram da lista de novas.
-  for (let i = estado.palavras.length - total; ordem.length < total; i++) {
+  for (let i = doContexto.length - total; ordem.length < total; i++) {
     const p = filas[RODIZIO[i % RODIZIO.length]].shift();
     if (p) ordem.push(p);
   }
   return ordem;
 }
 
-/** Revisões vencidas + palavras novas até completar a meta do dia. */
+/** Do contexto escolhido: revisões vencidas + palavras novas até completar a meta do dia. */
 function pendentes() {
   const agora = Date.now();
-  const revisar = estado.palavras.filter(p => p.status !== 'novo' && p.proximaRevisao <= agora);
-  const vagas = Math.max(0, estado.config.meta - diaAtual().novas);
+  const revisar = estado.palavras.filter(p => noFoco(p) && p.status !== 'novo' && p.proximaRevisao <= agora);
+  const vagas = Math.max(0, estado.config.meta - doFoco(diaAtual().novas));
   const novas = novasEmOrdem().slice(0, vagas);
   return [...embaralhar(revisar), ...novas];
 }
 
 function avaliar(p, nota) {
   const dia = diaAtual();
-  if (p.status === 'novo') dia.novas++;
+  if (p.status === 'novo') dia.novas.push(p.id);
   if (!dia.vistas.includes(p.id)) dia.vistas.push(p.id);
 
   if (nota === 'errei') p.nivel = 0;
@@ -252,7 +270,7 @@ function atualizarTopo() {
   const prova = dias > 0 ? `${plural(dias, 'dia', 'dias')} até 21/03/2027`
     : dias === 0 ? 'A prova é hoje. Boa prova!' : 'Prova de 21/03/2027 realizada';
   $('#topo').innerHTML = `<span>${prova}</span><span>${plural(pendentes().length, 'pendente', 'pendentes')} · hoje ${
-    diaAtual().vistas.length} de ${estado.config.meta}</span>`;
+    doFoco(diaAtual().vistas)} de ${estado.config.meta}</span>`;
 }
 
 function detalhes(p) {
@@ -290,20 +308,26 @@ function destacar(frase, termo) {
 /* ---------- Início ---------- */
 function telaInicio() {
   const n = pendentes().length;
+  const atual = estado.config.foco;
+  const nome = atual === 'tudo' ? 'tudo' : foco().nome;
+  const agora = Date.now();
+  const chips = Object.entries(FOCOS).map(([id, f]) => {
+    const revisar = estado.palavras.filter(p => f.categorias.includes(p.categoria) && p.status !== 'novo' && p.proximaRevisao <= agora).length;
+    return `<button class="botao" data-acao="foco" data-foco="${id}" aria-pressed="${id === atual}">${f.nome}${
+      revisar ? `<small>${plural(revisar, 'revisão', 'revisões')}</small>` : ''}</button>`;
+  }).join('');
   mostrar(`
-    <h1>${n ? `${plural(n, 'palavra', 'palavras')} para hoje` : 'Tudo em dia por hoje'}</h1>
+    <h1>${n ? `${plural(n, 'palavra', 'palavras')} de ${nome} para hoje` : `${nome}: tudo em dia por hoje`}</h1>
     <div class="pilha">
       <button class="botao principal" data-acao="${n ? 'ir' : 'adiantar'}" data-tela="cartoes">${n ? 'Estudar agora' : 'Adiantar mais palavras'}</button>
-      <button class="botao" data-acao="rapida">Palavra rápida<small>Uma palavra pendente ou difícil</small></button>
+      <button class="botao" data-acao="rapida">Palavra rápida<small>Uma palavra pendente ou difícil de ${nome}</small></button>
       <button class="botao" data-acao="ir" data-tela="quiz">Fazer um quiz</button>
       <button class="botao" data-acao="nova">Cadastrar palavra<small>Para termos que você errou em qualquer banca</small></button>
     </div>
     <h2 class="assuntos">Estudar por matéria</h2>
-    <div class="lado">
-      <button class="botao" data-acao="materia" data-m="portugues">Português</button>
-      <button class="botao" data-acao="materia" data-m="adm">Adm</button>
-      <button class="botao" data-acao="materia" data-m="ti">TI</button>
-    </div>`, 'inicio');
+    <p class="suave pequeno">Tudo acima segue o que você escolher aqui.</p>
+    <div class="contextos">${chips}</div>
+    ${foco().temRegras ? `<button class="botao regras" data-acao="materia" data-m="${atual}">Regras e assuntos de ${nome}</button>` : ''}`, 'inicio');
 }
 
 /* ---------- Cartões ---------- */
@@ -319,7 +343,7 @@ function telaCartao() {
   const p = achar(sessao.fila[0]);
   if (!p) return telaFimSessao();
 
-  const legenda = sessao.rapida ? 'Palavra rápida' : plural(sessao.fila.length, 'cartão restante', 'cartões restantes');
+  const legenda = sessao.rapida ? `Palavra rápida · ${foco().nome}` : plural(sessao.fila.length, 'cartão restante', 'cartões restantes');
   if (!sessao.virada) {
     return mostrar(`
       <p class="suave">${legenda}</p>
@@ -360,7 +384,6 @@ function telaFimSessao() {
 
 /* ---------- Quiz ---------- */
 let quiz = null;
-let materiaQuiz = '';
 
 const servePara = {
   vocabulario: () => true,
@@ -368,19 +391,31 @@ const servePara = {
 };
 
 function telaQuiz() {
-  const bloco = (modo, titulo, texto, extra = '') => `
+  const bloco = (modo, titulo, texto) => `
     <section>
       <h2>${titulo}</h2>
-      <p class="suave">${texto}</p>${extra}
+      <p class="suave">${texto}</p>
       <div class="lado">
         <button class="botao" data-acao="comecarQuiz" data-modo="${modo}" data-qtd="5">5 perguntas</button>
         <button class="botao" data-acao="comecarQuiz" data-modo="${modo}" data-qtd="10">10 perguntas</button>
       </div>
     </section>`;
-  mostrar(`<h1>Quiz</h1>${
-    bloco('vocabulario', 'Vocabulário', 'Escolha o significado certo ou o oposto do termo.',
-      `<label>Matéria<select id="materiaQuiz">${opcoesHtml(CATEGORIAS, materiaQuiz, 'Todas')}</select></label>`)}${
-    bloco('interpretacao', 'Interpretação de enunciado', 'Leia a frase e diga o que o termo faz: permite, proíbe, obriga…')}`, 'quiz');
+  const atual = estado.config.foco;
+  const comInterpretacao = estado.palavras.some(p => noFoco(p) && servePara.interpretacao(p));
+  mostrar(`<h1>Quiz</h1>
+    <label>Matéria<select id="focoQuiz">${Object.entries(FOCOS).map(([id, f]) =>
+      `<option value="${id}" ${id === atual ? 'selected' : ''}>${f.nome}</option>`).join('')}</select></label>${
+    foco().temRegras ? `
+    <section>
+      <h2>Regras e questões</h2>
+      <p class="suave">Perguntas de todos os assuntos da matéria.</p>
+      <div class="lado">
+        <button class="botao" data-acao="testar" data-m="${atual}" data-qtd="5">5 perguntas</button>
+        <button class="botao" data-acao="testar" data-m="${atual}" data-qtd="10">10 perguntas</button>
+      </div>
+    </section>` : ''}${
+    bloco('vocabulario', 'Vocabulário', 'Escolha o significado certo ou o oposto do termo.')}${
+    comInterpretacao ? bloco('interpretacao', 'Interpretação de enunciado', 'Leia a frase e diga o que o termo faz: permite, proíbe, obriga…') : ''}`, 'quiz');
 }
 
 /** Até 3 alternativas erradas, sem repetir texto nem usar termos com sentido próximo ao da resposta. */
@@ -468,7 +503,16 @@ function telaResultado() {
 }
 
 /* ---------- Dicionário ---------- */
-const filtro = { busca: '', categoria: '', status: '', origem: '' };
+const TODO_JURIDIQUES = 'Juridiquês (todas)';
+const filtro = { busca: '', categoria: TODO_JURIDIQUES, status: '', origem: '' };
+
+/** Troca o contexto e já deixa a lista de palavras filtrada por ele. */
+function mudarFoco(id) {
+  estado.config.foco = id;
+  filtro.categoria = filtroDoFoco();
+  salvar();
+}
+const filtroDoFoco = () => ({ juridiques: TODO_JURIDIQUES, tudo: '' }[estado.config.foco] ?? foco().categorias[0]);
 
 const opcoesHtml = (lista, atual, vazio) =>
   (vazio === undefined ? '' : `<option value="">${vazio}</option>`) +
@@ -482,7 +526,7 @@ function telaDicionario() {
     <button class="botao" data-acao="nova" style="margin-bottom:1rem">Cadastrar palavra</button>
     <div class="filtros">
       <label>Buscar<input type="search" data-filtro="busca" value="${esc(filtro.busca)}" autocomplete="off" autocapitalize="none" enterkeyhint="search"></label>
-      <label>Categoria<select data-filtro="categoria">${opcoesHtml(CATEGORIAS, filtro.categoria, 'Todas')}</select></label>
+      <label>Categoria<select data-filtro="categoria">${opcoesHtml([TODO_JURIDIQUES, ...CATEGORIAS], filtro.categoria, 'Todas')}</select></label>
       <label>Status<select data-filtro="status">${opcoesHtml(STATUS, filtro.status, 'Todos')}</select></label>
       <label>Origem<select data-filtro="origem">${opcoesHtml(todasOrigens(), filtro.origem, 'Todas')}</select></label>
     </div>
@@ -493,7 +537,9 @@ function telaDicionario() {
 function listar() {
   const busca = norm(filtro.busca);
   const achadas = estado.palavras
-    .filter(p => ['categoria', 'status', 'origem'].every(c => !filtro[c] || p[c] === filtro[c]))
+    .filter(p => ['status', 'origem'].every(c => !filtro[c] || p[c] === filtro[c]))
+    .filter(p => !filtro.categoria || p.categoria === filtro.categoria ||
+      (filtro.categoria === TODO_JURIDIQUES && JURIDIQUES.includes(p.categoria)))
     .filter(p => !busca || norm([p.termo, p.traducao, p.oposto, p.pegadinha, p.dica].join(' ')).includes(busca))
     .sort((a, b) => a.termo.localeCompare(b.termo, 'pt-BR'));
   // Quem tem a busca no próprio termo aparece primeiro.
@@ -525,7 +571,7 @@ function telaFormulario(p = {}) {
     <form id="formulario" data-id="${esc(p.id)}">
       ${campo('termo', 'Termo', 'required')}
       ${campo('traducao', 'Significado simples', 'required')}
-      <label>Categoria<select name="categoria">${opcoesHtml(CATEGORIAS, p.categoria || CATEGORIAS[1])}</select></label>
+      <label>Categoria<select name="categoria">${opcoesHtml(CATEGORIAS, p.categoria || (foco().categorias.length === 1 ? foco().categorias[0] : CATEGORIAS[1]))}</select></label>
       <label>Origem (lei, matéria ou banca)<input name="origem" list="origens" value="${esc(p.origem || 'Gran')}" autocomplete="off"></label>
       <datalist id="origens">${opcoesHtml([...new Set([...todasOrigens(), ...BANCAS])])}</datalist>
       ${campo('oposto', 'Oposto (opcional)')}
@@ -658,22 +704,21 @@ const acoes = {
     telaCartao();
   },
   rapida: () => {
-    const dificeis = estado.palavras.filter(p => p.status === 'revisando' && p.nivel <= 1);
+    const dificeis = estado.palavras.filter(p => noFoco(p) && p.status === 'revisando' && p.nivel <= 1);
     let opcoes = [...new Set([...pendentes(), ...dificeis])];
-    if (!opcoes.length) opcoes = estado.palavras;
-    if (!opcoes.length) return avisar('Cadastre uma palavra primeiro.');
+    if (!opcoes.length) opcoes = estado.palavras.filter(noFoco);
+    if (!opcoes.length) return avisar('Não há palavras neste contexto. Cadastre uma primeiro.');
     const ultima = [...sessao.feitas].pop();
     const semRepetir = opcoes.filter(p => p.id !== ultima);
     iniciarSessao([embaralhar(semRepetir.length ? semRepetir : opcoes)[0].id], true);
   },
   adiantar: () => {
     const novas = novasEmOrdem();
-    const proximas = estado.palavras.filter(p => p.status !== 'novo').sort((a, b) => a.proximaRevisao - b.proximaRevisao);
+    const proximas = estado.palavras.filter(p => noFoco(p) && p.status !== 'novo').sort((a, b) => a.proximaRevisao - b.proximaRevisao);
     iniciarSessao([...novas, ...proximas].slice(0, estado.config.meta).map(p => p.id));
   },
   comecarQuiz: ({ modo, qtd }) => {
-    const aptas = estado.palavras.filter(servePara[modo])
-      .filter(p => modo !== 'vocabulario' || !materiaQuiz || p.categoria === materiaQuiz);
+    const aptas = estado.palavras.filter(p => noFoco(p) && servePara[modo](p));
     if (aptas.length < 4) return avisar('O quiz precisa de pelo menos 4 palavras completas.');
     quiz = { modo, i: 0, itens: embaralhar(aptas).slice(0, Number(qtd)).map(p => montarPergunta(p, modo)) };
     telaPergunta();
@@ -688,6 +733,13 @@ const acoes = {
     if (quiz.i < quiz.itens.length) telaPergunta(); else telaResultado();
   },
   reverErros: () => iniciarSessao(quiz.itens.filter(q => q.resposta !== q.certa).map(q => q.p.id)),
+  foco: d => {
+    const y = scrollY;
+    mudarFoco(d.foco);
+    telaInicio();
+    scrollTo(0, y);
+    $(`[data-foco="${d.foco}"]`).focus({ preventScroll: true });
+  },
   nova: () => telaFormulario(),
   editar: d => telaFormulario(achar(d.id)),
   excluir: async d => {
@@ -734,7 +786,7 @@ document.addEventListener('change', e => {
     atualizarTopo();
     avisar('Meta salva.');
   }
-  if (e.target.id === 'materiaQuiz') materiaQuiz = e.target.value;
+  if (e.target.id === 'focoQuiz') { mudarFoco(e.target.value); telaQuiz(); }
   if (e.target.id === 'arquivo' && e.target.files[0]) {
     importar(e.target.files[0]);
     e.target.value = '';
@@ -752,6 +804,7 @@ document.addEventListener('visibilitychange', () => {
 /* ---------- Partida ---------- */
 (async function iniciar() {
   carregarSalvo();
+  filtro.categoria = filtroDoFoco();
   aplicarTema();
   const jaTinha = estado.palavras.length > 0;
   if (jaTinha) telaInicio(); // abre na hora; as novidades chegam em seguida

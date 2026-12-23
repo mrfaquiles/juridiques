@@ -216,3 +216,6 @@ dialog .principal { background: var(--marca); }
 .exemplo { font-family: var(--serifa); color: var(--marca-texto); }
 .cuidado { font-size: .9375rem; color: var(--suave); }
 .cuidado strong { color: var(--errado); }
+.contextos { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.contextos [aria-pressed="true"] { border: 2px solid var(--marca-texto); color: var(--marca-texto); }
+.regras { margin-top: .75rem; }

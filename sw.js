@@ -1,6 +1,6 @@
 // Responde pelo cache e atualiza em segundo plano: o que você publicar aparece na abertura seguinte.
 const PREFIXO = 'juridiques-';
-const CACHE = `${PREFIXO}v3`;
+const CACHE = `${PREFIXO}v4`;
 const ARQUIVOS = ['./', './index.html', './style.css', './app.js', './materias.js', './estudo.js', './palavras.json', './palavras.js',
   './manifest.json', './icon.svg', './apple-touch-icon.png'];
 
