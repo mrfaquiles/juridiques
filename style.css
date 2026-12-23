@@ -208,3 +208,11 @@ dialog .principal { background: var(--marca); }
   z-index: 4;
 }
 #aviso:empty { display: none; }
+
+/* Estudar por matéria */
+.assuntos { margin: 1.75rem 0 .75rem; }
+.regra { padding: 1rem 0; border-top: 1px solid var(--borda); }
+.regra p { margin-bottom: .5rem; }
+.exemplo { font-family: var(--serifa); color: var(--marca-texto); }
+.cuidado { font-size: .9375rem; color: var(--suave); }
+.cuidado strong { color: var(--errado); }

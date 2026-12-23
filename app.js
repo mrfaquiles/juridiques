@@ -297,6 +297,12 @@ function telaInicio() {
       <button class="botao" data-acao="rapida">Palavra rápida<small>Uma palavra pendente ou difícil</small></button>
       <button class="botao" data-acao="ir" data-tela="quiz">Fazer um quiz</button>
       <button class="botao" data-acao="nova">Cadastrar palavra<small>Para termos que você errou em qualquer banca</small></button>
+    </div>
+    <h2 class="assuntos">Estudar por matéria</h2>
+    <div class="lado">
+      <button class="botao" data-acao="materia" data-m="portugues">Português</button>
+      <button class="botao" data-acao="materia" data-m="adm">Adm</button>
+      <button class="botao" data-acao="materia" data-m="ti">TI</button>
     </div>`, 'inicio');
 }
 
