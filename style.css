@@ -1,0 +1,210 @@
+:root {
+  color-scheme: dark;
+  --fundo: #12171b;
+  --cartao: #1c2329;
+  --borda: #35414a;
+  --texto: #ebe9e2;
+  --suave: #a5b0b8;
+  --marca: #efbf5f;
+  --marca-texto: #efbf5f;
+  --sobre-marca: #1f1700;
+  --certo: #8fd3a5;
+  --errado: #f2a796;
+  --nav: 60px;
+  --baixo: env(safe-area-inset-bottom, 0px);
+  --serifa: ui-serif, "New York", Georgia, serif;
+}
+:root[data-tema="claro"] {
+  color-scheme: light;
+  --fundo: #f3f5f6;
+  --cartao: #ffffff;
+  --borda: #c3ccd2;
+  --texto: #1b2328;
+  --suave: #55626b;
+  --marca: #f3c969;
+  --marca-texto: #765000;
+  --certo: #1c6b3a;
+  --errado: #a3331c;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) calc(var(--nav) + var(--baixo)) env(safe-area-inset-left, 0px);
+  background: var(--fundo);
+  color: var(--texto);
+  font: 1.0625rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+/* Faixa escura atrás do relógio do iPhone: o texto da barra de status é sempre branco. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: #12171b;
+  z-index: 3;
+}
+
+header, main { max-width: 38rem; margin: 0 auto; padding-inline: 1rem; }
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding-block: .75rem;
+  color: var(--suave);
+  font-size: .875rem;
+}
+main { padding-bottom: 1.5rem; outline: none; }
+
+h1 { font-size: 1.5rem; line-height: 1.25; margin: .5rem 0 1rem; text-wrap: balance; }
+h2 { font-size: 1.125rem; margin: 0 0 .25rem; }
+p { margin: 0 0 .75rem; overflow-wrap: anywhere; }
+.suave { color: var(--suave); }
+.pequeno { font-size: .9375rem; }
+section { margin-bottom: 1.75rem; }
+
+/* Botões */
+button, .botao {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.botao {
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  padding: .7rem 1rem;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: var(--cartao);
+  font-weight: 600;
+  text-align: center;
+}
+.botao:active { opacity: .75; }
+.botao small { display: block; font-weight: 400; font-size: .8125rem; color: var(--suave); }
+.principal { background: var(--marca); border-color: var(--marca); color: var(--sobre-marca); }
+.perigo { color: var(--errado); }
+.pilha { display: grid; gap: .75rem; }
+.lado { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .6rem; }
+.lado .botao { padding-inline: .4rem; }
+:focus-visible { outline: 3px solid var(--marca-texto); outline-offset: 2px; }
+main:focus-visible { outline: none; }
+
+nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  padding: 0 env(safe-area-inset-right, 0px) var(--baixo) env(safe-area-inset-left, 0px);
+  background: var(--cartao);
+  border-top: 1px solid var(--borda);
+}
+nav button {
+  flex: 1;
+  max-width: 7.5rem;
+  height: var(--nav);
+  padding: 0;
+  border: 0;
+  border-top: 3px solid transparent;
+  background: none;
+  color: var(--suave);
+  font-size: .875rem;
+}
+nav button[aria-current] { color: var(--texto); font-weight: 600; border-top-color: var(--marca); }
+
+/* Cartão de estudo */
+.cartao {
+  display: block;
+  width: 100%;
+  min-height: 46dvh;
+  margin-bottom: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  background: var(--cartao);
+  text-align: left;
+}
+.frente { display: grid; place-content: center; gap: .75rem; text-align: center; }
+.termo { font-family: var(--serifa); font-size: 2.125rem; line-height: 1.15; font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+.traducao { font-size: 1.25rem; line-height: 1.4; margin: .5rem 0 1rem; }
+dl { margin: 0; }
+dt { color: var(--suave); font-size: .875rem; }
+dd { margin: 0 0 .75rem; overflow-wrap: anywhere; }
+mark { background: var(--marca); color: #1f1700; padding: 0 .2em; border-radius: 3px; }
+.frase { font-family: var(--serifa); font-size: 1.25rem; line-height: 1.5; margin-bottom: 1rem; }
+.fixo {
+  position: sticky;
+  bottom: calc(var(--nav) + var(--baixo));
+  padding-block: .75rem;
+  background: var(--fundo);
+}
+
+/* Quiz */
+.opcao { text-align: left; font-weight: 400; }
+.opcao:disabled { cursor: default; opacity: 1; color: var(--suave); }
+.opcao.certa { border: 2px solid var(--certo); color: var(--texto); }
+.opcao.errada { border: 2px solid var(--errado); color: var(--texto); }
+.opcao b { display: block; font-size: .875rem; }
+.certa b, .txt-certo { color: var(--certo); }
+.errada b, .txt-errado { color: var(--errado); }
+.retorno { margin-top: 1rem; }
+
+/* Formulários e lista */
+label { display: block; margin-bottom: 1rem; font-size: .9375rem; color: var(--suave); }
+input, select, textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: .25rem;
+  padding: .6rem .75rem;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: var(--cartao);
+  color: var(--texto);
+  font: inherit;
+  font-size: 1.0625rem; /* abaixo de 16px o iPhone dá zoom no campo */
+}
+textarea { min-height: 84px; resize: vertical; }
+.filtros { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .75rem; }
+.filtros > :nth-child(-n+2) { grid-column: 1 / -1; }
+.filtros label { margin-bottom: .6rem; }
+details { border-top: 1px solid var(--borda); }
+summary { min-height: 56px; padding: .75rem 0; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary strong { font-family: var(--serifa); font-size: 1.1875rem; }
+summary .linha { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+summary .linha span { color: var(--suave); font-size: .875rem; }
+.detalhe { padding-bottom: 1rem; }
+
+dialog {
+  width: min(92vw, 26rem);
+  padding: 1.25rem;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  background: var(--cartao);
+  color: var(--texto);
+}
+dialog::backdrop { background: rgb(0 0 0 / .6); }
+dialog .botao { background: var(--fundo); }
+dialog .principal { background: var(--marca); }
+
+#aviso {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--nav) + var(--baixo) + 1rem);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90vw;
+  padding: .7rem 1rem;
+  border-radius: 10px;
+  background: var(--texto);
+  color: var(--fundo);
+  z-index: 4;
+}
+#aviso:empty { display: none; }

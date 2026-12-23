@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Juridiquês</title>
+  <meta name="description" content="Vocabulário de provas de Legislação, Administração Pública e Português.">
+  <meta name="theme-color" content="#12171b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Juridiquês">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header id="topo" aria-label="Resumo de hoje"></header>
+  <main id="tela" tabindex="-1"><p class="suave">Carregando…</p></main>
+
+  <nav aria-label="Principal">
+    <button data-acao="ir" data-tela="inicio">Início</button>
+    <button data-acao="ir" data-tela="cartoes">Cartões</button>
+    <button data-acao="ir" data-tela="quiz">Quiz</button>
+    <button data-acao="ir" data-tela="dicionario">Palavras</button>
+    <button data-acao="ir" data-tela="ajustes">Ajustes</button>
+  </nav>
+
+  <dialog id="dialogo"></dialog>
+  <div id="aviso" role="status"></div>
+
+  <noscript>Este app precisa de JavaScript para funcionar.</noscript>
+  <script src="./app.js"></script>
+</body>
+</html>
