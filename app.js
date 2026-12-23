@@ -5,9 +5,15 @@ const CHAVE = 'juridiques:v1';
 const PROVA = new Date(2027, 2, 21); // 21/03/2027 (mês começa em 0)
 const NIVEL_MAX = 4;
 const INTERVALOS = [0, 3, 7, 15, 15]; // dias por nível; no 4 a palavra está dominada
-const CATEGORIAS = ['Verbos de comando', 'Pares opostos e pegadinhas', 'Prazo e exceção', 'Conectivos e formais'];
+const CATEGORIAS = ['Verbos de comando', 'Pares opostos e pegadinhas', 'Prazo e exceção', 'Conectivos e formais',
+  'Administração Pública', 'Tecnologia da Informação'];
+// Matérias de conteúdo: no quiz, as alternativas saem da própria matéria.
+const MATERIAS = CATEGORIAS.slice(4);
+// Ordem de entrada das palavras novas: TI aparece mais porque vale mais pontos no edital.
+const RODIZIO = [5, 0, 4, 5, 3, 1, 5, 4, 2].map(i => CATEGORIAS[i]);
 const ORIGENS = ['CF/88', 'Decreto 1.171', 'Lei 8.429', 'Lei 14.133', 'Lei 9.784', 'LC 101', 'Lei 12.527',
-  'Decreto 7.724', 'LGPD', 'Lei 14.540', 'Lei 12.288', 'Marco Civil', 'Adm. Pública', 'Legislação geral', 'Português', 'Enunciados', 'TI/ISO', 'Gran'];
+  'Decreto 7.724', 'LGPD', 'Lei 14.540', 'Lei 12.288', 'Marco Civil', 'Lei 8.112', 'Adm. Pública', 'Orçamento', 'Legislação geral', 'Português', 'Enunciados', 'TI/ISO', 'TI: Hardware', 'TI: Programação', 'TI: Web',
+  'TI: Projeto', 'TI: Banco de dados', 'TI: Linux/SO', 'TI: Redes', 'TI: Segurança', 'Gran'];
 // Sugestões ao cadastrar; entram no filtro quando houver palavra com a origem.
 const BANCAS = ['Cebraspe', 'FGV', 'FCC', 'Vunesp', 'Cesgranrio', 'IBFC', 'Quadrix', 'Instituto AOCP', 'IDECAN', 'Instituto ACCESS'];
 const STATUS = ['novo', 'revisando', 'dominado'];
@@ -176,12 +182,28 @@ function diaAtual() {
   return estado.dia;
 }
 
+/** Palavras novas na ordem de estudo: primeiro as que você cadastrou, depois um rodízio entre as matérias. */
+function novasEmOrdem() {
+  const originais = new Set(base.map(p => p.id));
+  const novas = estado.palavras.filter(p => p.status === 'novo');
+  const suas = base.length ? novas.filter(p => !originais.has(p.id)) : [];
+  const filas = Object.fromEntries(CATEGORIAS.map(c => [c, novas.filter(p => p.categoria === c && !suas.includes(p))]));
+  const ordem = [...suas];
+  const total = novas.length;
+  // Continua o rodízio de onde parou, conforme quantas palavras já saíram da lista de novas.
+  for (let i = estado.palavras.length - total; ordem.length < total; i++) {
+    const p = filas[RODIZIO[i % RODIZIO.length]].shift();
+    if (p) ordem.push(p);
+  }
+  return ordem;
+}
+
 /** Revisões vencidas + palavras novas até completar a meta do dia. */
 function pendentes() {
   const agora = Date.now();
   const revisar = estado.palavras.filter(p => p.status !== 'novo' && p.proximaRevisao <= agora);
   const vagas = Math.max(0, estado.config.meta - diaAtual().novas);
-  const novas = estado.palavras.filter(p => p.status === 'novo').slice(0, vagas);
+  const novas = novasEmOrdem().slice(0, vagas);
   return [...embaralhar(revisar), ...novas];
 }
 
@@ -332,6 +354,7 @@ function telaFimSessao() {
 
 /* ---------- Quiz ---------- */
 let quiz = null;
+let materiaQuiz = '';
 
 const servePara = {
   vocabulario: () => true,
@@ -339,23 +362,26 @@ const servePara = {
 };
 
 function telaQuiz() {
-  const bloco = (modo, titulo, texto) => `
+  const bloco = (modo, titulo, texto, extra = '') => `
     <section>
       <h2>${titulo}</h2>
-      <p class="suave">${texto}</p>
+      <p class="suave">${texto}</p>${extra}
       <div class="lado">
         <button class="botao" data-acao="comecarQuiz" data-modo="${modo}" data-qtd="5">5 perguntas</button>
         <button class="botao" data-acao="comecarQuiz" data-modo="${modo}" data-qtd="10">10 perguntas</button>
       </div>
     </section>`;
   mostrar(`<h1>Quiz</h1>${
-    bloco('vocabulario', 'Vocabulário', 'Escolha o significado certo ou o oposto do termo.')}${
+    bloco('vocabulario', 'Vocabulário', 'Escolha o significado certo ou o oposto do termo.',
+      `<label>Matéria<select id="materiaQuiz">${opcoesHtml(CATEGORIAS, materiaQuiz, 'Todas')}</select></label>`)}${
     bloco('interpretacao', 'Interpretação de enunciado', 'Leia a frase e diga o que o termo faz: permite, proíbe, obriga…')}`, 'quiz');
 }
 
 /** Até 3 alternativas erradas, sem repetir texto nem usar termos com sentido próximo ao da resposta. */
 function erradasVocabulario(p, tipo, certa) {
-  const outras = embaralhar(estado.palavras.filter(o => o.id !== p.id));
+  const bloco = c => (MATERIAS.includes(c) ? c : 'vocabulário');
+  const mesmoBloco = estado.palavras.filter(o => o.id !== p.id && bloco(o.categoria) === bloco(p.categoria));
+  const outras = embaralhar(mesmoBloco.length >= 3 ? mesmoBloco : estado.palavras.filter(o => o.id !== p.id));
   const par = outras.find(o => p.oposto && norm(o.termo) === norm(p.oposto));
   let candidatas;
   if (tipo === 'oposto') {
@@ -635,12 +661,13 @@ const acoes = {
     iniciarSessao([embaralhar(semRepetir.length ? semRepetir : opcoes)[0].id], true);
   },
   adiantar: () => {
-    const novas = estado.palavras.filter(p => p.status === 'novo');
+    const novas = novasEmOrdem();
     const proximas = estado.palavras.filter(p => p.status !== 'novo').sort((a, b) => a.proximaRevisao - b.proximaRevisao);
     iniciarSessao([...novas, ...proximas].slice(0, estado.config.meta).map(p => p.id));
   },
   comecarQuiz: ({ modo, qtd }) => {
-    const aptas = estado.palavras.filter(servePara[modo]);
+    const aptas = estado.palavras.filter(servePara[modo])
+      .filter(p => modo !== 'vocabulario' || !materiaQuiz || p.categoria === materiaQuiz);
     if (aptas.length < 4) return avisar('O quiz precisa de pelo menos 4 palavras completas.');
     quiz = { modo, i: 0, itens: embaralhar(aptas).slice(0, Number(qtd)).map(p => montarPergunta(p, modo)) };
     telaPergunta();
@@ -701,6 +728,7 @@ document.addEventListener('change', e => {
     atualizarTopo();
     avisar('Meta salva.');
   }
+  if (e.target.id === 'materiaQuiz') materiaQuiz = e.target.value;
   if (e.target.id === 'arquivo' && e.target.files[0]) {
     importar(e.target.files[0]);
     e.target.value = '';
